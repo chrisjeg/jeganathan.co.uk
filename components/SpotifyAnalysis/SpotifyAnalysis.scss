@@ -1,0 +1,72 @@
+.spotify-analysis {
+  .plot-container {
+    background-color: white;
+    border-radius: 10px;
+    margin: 15px 0px;
+    flex-grow:1;
+    width:100%;
+    min-width:200px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .main-controls {
+    margin: 7px 0;
+  }
+
+  .button-controls {
+    width: 300px;
+  }
+}
+
+// Higher specificity than the banner's own button styles
+.spotify-analysis .plot-container .legend {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0 5px 5px;
+
+  button {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 5px 10px;
+    border: 0;
+    background: none;
+    color: #3a3a48;
+    font-size: 12px;
+
+    span {
+      width: 12px;
+      height: 4px;
+      margin-right: 6px;
+      border-radius: 2px;
+    }
+  }
+}
+
+.spotify-analysis .tooltip {
+  position: relative;
+
+  &::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 5px 10px;
+    border-radius: 4px;
+    background: #333;
+    color: #fff;
+    font-size: 13px;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s;
+    z-index: 1;
+  }
+
+  &:hover::after,
+  &:focus-visible::after {
+    opacity: 1;
+  }
+}
